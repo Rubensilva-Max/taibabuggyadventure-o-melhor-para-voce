@@ -1,438 +1,690 @@
 (() => {
   'use strict';
 
+  const WHATSAPP_NUMBER = '558597204227';
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   // PRELOADER
+  // Um erro no modelo 3D nunca deve bloquear a abertura do site.
+
+  const preloader = $('#preloader');
+  let preloaderHidden = false;
+
   function hidePreloader() {
-    const loader = $('#preloader');
+    if (preloaderHidden) return;
 
-    if (!loader) return;
+    preloaderHidden = true;
 
-    loader.classList.add('is-hidden');
-    document.body.classList.remove('loading');
-
-    window.setTimeout(() => loader.remove(), 1000);
-  }
-
-  document.body.classList.add('loading');
-
-  window.addEventListener('load', () => {
-    window.setTimeout(hidePreloader, 450);
-  }, { once: true });
-
-  // Proteção caso algum recurso externo não carregue.
-  window.setTimeout(hidePreloader, 3500);
-
-  // CABEÇALHO E PROGRESSO DA PÁGINA
-  const header = $('#header');
-  const progress = $('#pageProgress');
-  const menuToggle = $('#menuToggle');
-  const nav = $('#mainNav');
-
-  const updateScroll = () => {
-    const y = window.scrollY || 0;
-
-    if (header) {
-      header.classList.toggle('scrolled', y > 35);
+    if (preloader) {
+      preloader.classList.add('is-hidden');
+      window.setTimeout(() => preloader.remove(), 850);
     }
 
-    if (progress) {
-      const max =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-      progress.style.width =
-        `${max > 0 ? (y / max) * 100 : 0}%`;
-    }
-  };
-
-  window.addEventListener('scroll', updateScroll, { passive: true });
-  updateScroll();
-
-  // MENU MOBILE
-  if (menuToggle && nav) {
-    menuToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-
-      menuToggle.classList.toggle('active', open);
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    $$('a', nav).forEach(link => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        menuToggle.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+    document.body.classList.remove('is-loading');
   }
 
-  // ANIMAÇÕES DE ENTRADA
-  const revealTargets = $$(
-    '.intro-grid, .feature-image, .section-heading, .route-card, .manifesto-content, .gallery-grid, .contact-panel'
+  document.addEventListener(
+    'DOMContentLoaded',
+    () => window.setTimeout(hidePreloader, 650),
+    { once: true }
   );
 
-  revealTargets.forEach(el => {
-    el.classList.add('reveal');
+  window.addEventListener(
+    'load',
+    () => window.setTimeout(hidePreloader, 250),
+    { once: true }
+  );
+
+  // Proteção contra carregamento infinito.
+  window.setTimeout(hidePreloader, 2600);
+
+
+  // LOGO
+  // Avisa caso a imagem não tenha sido enviada corretamente.
+
+  $$('.brand-logo').forEach(img => {
+    img.addEventListener('error', () => {
+      const seal = img.closest('.brand-seal');
+
+      if (seal) seal.classList.add('logo-error');
+
+      console.warn(
+        'Logo não encontrada. Confira assets/logo-taiba-buggy.webp.'
+      );
+    });
   });
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12
+
+  // WHATSAPP
+  // Botões gerais e botões específicos dos roteiros.
+
+  const makeWhatsAppUrl = message =>
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  $$('[data-whatsapp="geral"]').forEach(link => {
+    link.href = makeWhatsAppUrl(
+      'Olá! Gostaria de conhecer os passeios da Taiba Buggy Adventure. Pode me enviar informações sobre horários, valores e disponibilidade?'
+    );
+  });
+
+  $$('[data-tour]').forEach(link => {
+    const tour =
+      link.getAttribute('data-tour') || 'um passeio de buggy';
+
+    link.href = makeWhatsAppUrl(
+      `Olá! Gostaria de consultar informações sobre ${tour} na Taíba, incluindo valores, horários e disponibilidade.`
+    );
+  });
+
+
+  // CABEÇALHO E MENU
+
+  const header = $('#header');
+  const menuToggle = $('#menuToggle');
+  const navigation = $('#navigation');
+  const scrollProgress = $('#scrollProgress');
+
+  function updateScroll() {
+    const scrollY = window.scrollY || 0;
+
+    if (header) {
+      header.classList.toggle('is-scrolled', scrollY > 35);
+    }
+
+    if (scrollProgress) {
+      const total =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      scrollProgress.style.width =
+        `${total > 0 ? (scrollY / total) * 100 : 0}%`;
+    }
+  }
+
+  window.addEventListener('scroll', updateScroll, {
+    passive: true
+  });
+
+  updateScroll();
+
+
+  // MENU RESPONSIVO
+
+  function closeMenu() {
+    if (!menuToggle || !navigation) return;
+
+    menuToggle.classList.remove('is-open');
+    navigation.classList.remove('is-open');
+
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  if (menuToggle && navigation) {
+
+    menuToggle.addEventListener('click', () => {
+      const open = navigation.classList.toggle('is-open');
+
+      menuToggle.classList.toggle('is-open', open);
+
+      menuToggle.setAttribute(
+        'aria-expanded',
+        String(open)
+      );
     });
 
-    revealTargets.forEach(el => observer.observe(el));
+    $$('a', navigation).forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
 
-  } else {
-    revealTargets.forEach(el => {
-      el.classList.add('visible');
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
     });
   }
 
-  // ANO AUTOMÁTICO
+
+  // ANIMAÇÕES DE ENTRADA
+
+  const revealTargets = $$(
+    '.essence-heading, .essence-photo, .section-heading, .experience-card, .quote-content, .landscape-photo, .final-content'
+  );
+
+  if ('IntersectionObserver' in window) {
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+
+            revealObserver.unobserve(entry.target);
+          }
+
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealTargets.forEach(element => {
+      element.classList.add('reveal');
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealTargets.forEach(element => {
+      element.classList.add('is-visible');
+    });
+
+  }
+
+
+  // ANO AUTOMÁTICO NO RODAPÉ
+
   const year = $('#year');
 
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
-  // WHATSAPP DA EMPRESA
-  const WHATSAPP_NUMBER = '558597204227';
 
-  const whatsappButton = $('#whatsappButton');
+  // GALERIA E AMPLIAÇÃO DAS FOTOGRAFIAS
 
-  if (whatsappButton) {
-    const message =
-      'Olá! Gostaria de saber mais sobre os passeios de buggy na Taíba.';
+  const photoDialog = $('#photoDialog');
+  const lightboxImage = $('#lightboxImage');
+  const lightboxCaption = $('#lightboxCaption');
+  const closeLightbox = $('#closeLightbox');
 
-    whatsappButton.href =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  $$('[data-lightbox]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      const imagePath = button.getAttribute('data-lightbox');
+
+      if (!imagePath || !photoDialog || !lightboxImage) {
+        return;
+      }
+
+      lightboxImage.src = imagePath;
+
+      lightboxImage.alt =
+        button.querySelector('img')?.alt || 'Fotografia da Taíba';
+
+      if (lightboxCaption) {
+        lightboxCaption.textContent =
+          button.getAttribute('data-caption') || '';
+      }
+
+      if (typeof photoDialog.showModal === 'function') {
+        photoDialog.showModal();
+      } else {
+        window.open(imagePath, '_blank', 'noopener');
+      }
+
+    });
+
+  });
+
+  if (closeLightbox && photoDialog) {
+    closeLightbox.addEventListener('click', () => {
+      photoDialog.close();
+    });
   }
 
+  if (photoDialog) {
+
+    photoDialog.addEventListener('click', event => {
+
+      if (event.target === photoDialog) {
+        photoDialog.close();
+      }
+
+    });
+
+  }
+
+
   // CENA 3D
+  // O site continua funcionando mesmo que o GLB ou WebGL falhe.
+
   const canvas = $('#buggyCanvas');
 
   if (!canvas || !window.THREE) {
-    console.warn('Three.js não foi carregado. O site continuará funcionando.');
+
+    console.warn(
+      'Three.js não disponível; a página seguirá normalmente com a fotografia de fundo.'
+    );
+
     return;
   }
 
   let renderer;
   let scene;
   let camera;
-  let rig;
-  let modelRoot;
+  let vehicleRig;
   let mixer;
-  let animationFrame = 0;
-  let clock;
 
-  let pointerX = 0;
-  let pointerY = 0;
-  let scrollFactor = 0;
+  let frameId = 0;
+  let resizeObserver;
+
+  const clock = new THREE.Clock();
 
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
+  let pointerX = 0;
+  let pointerY = 0;
+  let scrollAmount = 0;
+
+
   try {
 
     // RENDERIZADOR
+
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: true
+      antialias: true,
+      powerPreference: 'high-performance'
     });
 
     renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, 1.7)
-    );
-
-    renderer.setSize(
-      canvas.clientWidth || canvas.parentElement.clientWidth,
-      canvas.clientHeight || canvas.parentElement.clientHeight,
-      false
+      Math.min(window.devicePixelRatio || 1, 1.6)
     );
 
     renderer.outputEncoding = THREE.sRGBEncoding;
+
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+
+    renderer.toneMappingExposure = 1.12;
+
+    renderer.setClearColor(0x000000, 0);
+
 
     // CENA
+
     scene = new THREE.Scene();
 
     camera = new THREE.PerspectiveCamera(
-      34,
+      36,
       1,
       0.1,
       100
     );
 
-    camera.position.set(5.8, 3.4, 7.4);
+    camera.position.set(5.8, 3.5, 8.2);
+
+    camera.lookAt(0, 1, 0);
+
 
     // GRUPO DO BUGGY
-    rig = new THREE.Group();
-    scene.add(rig);
+
+    vehicleRig = new THREE.Group();
+
+    scene.add(vehicleRig);
+
 
     // ILUMINAÇÃO
-    const ambient = new THREE.HemisphereLight(
-      0xe9f4f4,
-      0x6d5032,
-      2
+
+    scene.add(
+      new THREE.HemisphereLight(
+        0xe9f4f6,
+        0x51402d,
+        2.05
+      )
     );
 
-    scene.add(ambient);
-
     const keyLight = new THREE.DirectionalLight(
-      0xffe1b0,
-      3.2
+      0xffdfb2,
+      3.1
     );
 
     keyLight.position.set(4, 7, 5);
+
     scene.add(keyLight);
 
+
     const fillLight = new THREE.DirectionalLight(
-      0x9bd7e4,
-      1.8
+      0x9bd4e1,
+      1.6
     );
 
     fillLight.position.set(-5, 3, -4);
+
     scene.add(fillLight);
+
 
     const rimLight = new THREE.DirectionalLight(
       0xffffff,
-      2.2
+      1.9
     );
 
     rimLight.position.set(0, 5, -7);
+
     scene.add(rimLight);
 
-    // SOMBRA NO CHÃO
-    const ground = new THREE.Mesh(
-      new THREE.CircleGeometry(3.1, 64),
+
+    // SOMBRA DO BUGGY
+
+    const shadow = new THREE.Mesh(
+      new THREE.CircleGeometry(2.7, 64),
+
       new THREE.MeshBasicMaterial({
         color: 0x071e27,
         transparent: true,
-        opacity: 0.22
+        opacity: 0.2,
+        depthWrite: false
       })
     );
 
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.035;
-    ground.scale.set(1.5, 0.72, 1);
+    shadow.rotation.x = -Math.PI / 2;
 
-    rig.add(ground);
+    shadow.position.y = -0.025;
 
-    clock = new THREE.Clock();
+    shadow.scale.set(1.55, 0.72, 1);
 
-    // AJUSTE DE TAMANHO E CÂMERA
-    const resize = () => {
+    vehicleRig.add(shadow);
+
+
+    // AJUSTE DA CÂMERA E DO CANVAS
+
+    function resizeScene() {
+
       if (!renderer || !camera) return;
 
       const width = Math.max(
         1,
-        canvas.clientWidth || canvas.parentElement.clientWidth
+        canvas.clientWidth ||
+        canvas.parentElement.clientWidth ||
+        1
       );
 
       const height = Math.max(
         1,
-        canvas.clientHeight || canvas.parentElement.clientHeight
+        canvas.clientHeight ||
+        canvas.parentElement.clientHeight ||
+        1
       );
 
       renderer.setSize(width, height, false);
 
       camera.aspect = width / height;
 
-      camera.fov = window.innerWidth < 640 ? 39 : 34;
-      camera.updateProjectionMatrix();
+      camera.fov = window.innerWidth <= 700 ? 42 : 36;
 
-      if (window.innerWidth < 640) {
-        camera.position.set(5.2, 3.7, 8.2);
-      } else {
-        camera.position.set(5.8, 3.4, 7.4);
+      camera.position.set(5.8, 3.5, 8.2);
+
+      if (window.innerWidth <= 700) {
+        camera.position.set(5.5, 3.8, 8.8);
       }
 
       camera.lookAt(0, 0.9, 0);
-    };
 
-    window.addEventListener('resize', resize, {
-      passive: true
-    });
+      camera.updateProjectionMatrix();
+    }
 
-    resize();
+    resizeScene();
 
-    // CARREGAMENTO DO BUGGY REAL
-    if (window.THREE.GLTFLoader) {
+
+    // REDIMENSIONAMENTO AUTOMÁTICO
+
+    if (
+      'ResizeObserver' in window &&
+      canvas.parentElement
+    ) {
+
+      resizeObserver = new ResizeObserver(resizeScene);
+
+      resizeObserver.observe(canvas.parentElement);
+
+    } else {
+
+      window.addEventListener(
+        'resize',
+        resizeScene,
+        { passive: true }
+      );
+
+    }
+
+
+    // CARREGAMENTO DO MODELO 3D REAL
+
+    if (THREE.GLTFLoader) {
+
       const loader = new THREE.GLTFLoader();
 
       loader.load(
-        'assets/dune_buggy.glb',
+
+        './assets/dune_buggy.glb',
 
         gltf => {
-          modelRoot = gltf.scene;
 
-          modelRoot.traverse(obj => {
-            if (!obj.isMesh) return;
+          const model = gltf.scene;
 
-            obj.castShadow = true;
-            obj.receiveShadow = true;
+          // CONFIGURAÇÃO DAS MALHAS E MATERIAIS
 
-            if (obj.material) {
-              const materials = Array.isArray(obj.material)
-                ? obj.material
-                : [obj.material];
+          model.traverse(object => {
 
-              materials.forEach(mat => {
-                if (mat.map) {
-                  mat.map.encoding = THREE.sRGBEncoding;
-                }
+            if (!object.isMesh) return;
 
-                if ('metalness' in mat) {
-                  mat.metalness = Math.min(mat.metalness, 0.72);
-                }
-              });
-            }
+            object.castShadow = true;
+
+            object.receiveShadow = true;
+
+            const mats = Array.isArray(object.material)
+              ? object.material
+              : [object.material];
+
+            mats.filter(Boolean).forEach(material => {
+
+              if (material.map) {
+                material.map.encoding = THREE.sRGBEncoding;
+              }
+
+            });
+
           });
 
+
           // DIMENSÕES DO MODELO
-          const bounds = new THREE.Box3().setFromObject(modelRoot);
+
+          const bounds = new THREE.Box3().setFromObject(model);
 
           const size = new THREE.Vector3();
+
           const center = new THREE.Vector3();
 
           bounds.getSize(size);
+
           bounds.getCenter(center);
 
-          const maxDimension = Math.max(
+
+          // NORMALIZAÇÃO DO TAMANHO
+
+          const longestSide = Math.max(
             size.x,
             size.y,
             size.z
           ) || 1;
 
-          // NORMALIZAÇÃO
-          const scale = 4.8 / maxDimension;
+          const scale = 4.9 / longestSide;
 
-          modelRoot.scale.setScalar(scale);
+          model.scale.setScalar(scale);
 
-          modelRoot.position.set(
+
+          // CENTRALIZAÇÃO
+
+          model.position.set(
             -center.x * scale,
             -bounds.min.y * scale,
             -center.z * scale
           );
 
-          rig.add(modelRoot);
+          vehicleRig.add(model);
 
-          // AJUSTE VISUAL DA ALTURA
-          const normalizedBounds =
-            new THREE.Box3().setFromObject(modelRoot);
 
-          const normalizedCenter = new THREE.Vector3();
+          // ANIMAÇÕES ORIGINAIS DO MODELO, SE EXISTIREM
 
-          normalizedBounds.getCenter(normalizedCenter);
+          if (
+            gltf.animations &&
+            gltf.animations.length
+          ) {
 
-          modelRoot.position.y -=
-            normalizedCenter.y - (size.y * scale * 0.48);
-
-          // ANIMAÇÕES DO PRÓPRIO MODELO, SE EXISTIREM
-          if (gltf.animations && gltf.animations.length) {
-            mixer = new THREE.AnimationMixer(modelRoot);
+            mixer = new THREE.AnimationMixer(model);
 
             gltf.animations.forEach(clip => {
               mixer.clipAction(clip).play();
             });
+
           }
 
-          console.log('Buggy 3D carregado com sucesso!');
+          console.info('Modelo dune_buggy.glb carregado.');
+
         },
 
         undefined,
 
         error => {
+
           console.warn(
-            'Não foi possível carregar assets/dune_buggy.glb.',
+            'Modelo 3D não encontrado. Confira se dune_buggy.glb está dentro de assets.',
             error
           );
+
         }
+
       );
 
     } else {
-      console.warn('GLTFLoader não foi carregado.');
+
+      console.warn(
+        'GLTFLoader ausente. O site continuará com a imagem de fundo.'
+      );
+
     }
 
-    // MOVIMENTO
-    const animate = () => {
-      animationFrame = requestAnimationFrame(animate);
 
-      const delta = Math.min(clock.getDelta(), 0.05);
+    // ANIMAÇÃO CONTÍNUA
+
+    function animate() {
+
+      frameId = requestAnimationFrame(animate);
+
+      const delta = Math.min(
+        clock.getDelta(),
+        0.05
+      );
+
       const elapsed = clock.elapsedTime;
 
       if (mixer) {
         mixer.update(delta);
       }
 
-      if (rig && !reducedMotion) {
-        rig.position.y =
-          Math.sin(elapsed * 1.35) * 0.035 -
-          scrollFactor * 0.09;
+      if (vehicleRig && !reducedMotion) {
 
-        rig.rotation.y =
-          pointerX * 0.13 +
-          Math.sin(elapsed * 0.35) * 0.035;
+        // Movimento suave da suspensão.
 
-        rig.rotation.x = pointerY * 0.045;
-        rig.rotation.z = -pointerX * 0.025;
+        vehicleRig.position.y =
+          Math.sin(elapsed * 1.25) * 0.035 -
+          scrollAmount * 0.07;
+
+        // Inclinação leve de acordo com o mouse.
+
+        vehicleRig.rotation.y =
+          pointerX * 0.1 +
+          Math.sin(elapsed * 0.32) * 0.025;
+
+        vehicleRig.rotation.x =
+          pointerY * 0.035;
+
+        vehicleRig.rotation.z =
+          -pointerX * 0.018;
+
       }
 
       renderer.render(scene, camera);
-    };
 
-    // INTERAÇÃO COM O MOUSE
-    if (!reducedMotion) {
-      window.addEventListener('pointermove', event => {
-        pointerX =
-          (event.clientX / window.innerWidth - 0.5) * 2;
-
-        pointerY =
-          (event.clientY / window.innerHeight - 0.5) * 2;
-      }, { passive: true });
-
-      window.addEventListener('scroll', () => {
-        scrollFactor = Math.min(
-          1,
-          window.scrollY / Math.max(1, window.innerHeight)
-        );
-      }, { passive: true });
     }
+
+
+    // INTERAÇÃO COM MOUSE E ROLAGEM
+
+    if (!reducedMotion) {
+
+      window.addEventListener(
+        'pointermove',
+        event => {
+
+          if (event.pointerType === 'touch') return;
+
+          pointerX =
+            (event.clientX / window.innerWidth - 0.5) * 2;
+
+          pointerY =
+            (event.clientY / window.innerHeight - 0.5) * 2;
+
+        },
+        { passive: true }
+      );
+
+
+      window.addEventListener(
+        'scroll',
+        () => {
+
+          scrollAmount = Math.min(
+            1,
+            window.scrollY / Math.max(1, window.innerHeight)
+          );
+
+        },
+        { passive: true }
+      );
+
+    }
+
 
     animate();
 
-    // LIMPEZA AO SAIR DA PÁGINA
-    window.addEventListener('pagehide', () => {
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-      }
 
-      if (renderer) {
-        renderer.dispose();
-      }
-    }, { once: true });
+    // LIMPEZA DOS RECURSOS AO SAIR DA PÁGINA
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+
+        if (frameId) {
+          cancelAnimationFrame(frameId);
+        }
+
+        if (resizeObserver) {
+          resizeObserver.disconnect();
+        }
+
+        if (renderer) {
+          renderer.dispose();
+        }
+
+      },
+      { once: true }
+    );
+
 
   } catch (error) {
+
     console.error(
-      'Falha ao iniciar a cena 3D. O restante do site continua disponível.',
+      'Não foi possível iniciar a animação 3D; o restante do site continua disponível.',
       error
     );
 
     if (renderer) {
       renderer.dispose();
     }
+
   }
 
 })();
