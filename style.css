@@ -49,7 +49,7 @@ button { font: inherit; }
 
 .hero { position: relative; min-height: 780px; height: 100svh; max-height: 1060px; overflow: hidden; isolation: isolate; display: flex; align-items: center; background: var(--sea); color: #fff; }
 .hero-image, .hero-vignette, .hero-noise { position: absolute; inset: 0; pointer-events: none; }
-.hero-image { z-index: -3; background: url('./assets/grupo-nas-dunas-por-do-sol.webp') center 45% / cover no-repeat; transform: scale(1.025); animation: hero-image-in 1.6s ease both; }
+.hero-image { z-index: -3; background: url('./assets/foto-entrada-taiba.webp') center 58% / cover no-repeat; transform: scale(1.025); animation: hero-image-in 1.6s ease both; }
 .hero-vignette { z-index: -2; background: linear-gradient(90deg, rgba(3, 25, 33, .88) 0%, rgba(5, 33, 42, .65) 43%, rgba(5, 33, 42, .12) 100%), linear-gradient(0deg, rgba(4, 26, 34, .65) 0%, transparent 38%); }
 .hero-noise { z-index: -1; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"); }
 @keyframes hero-image-in { from { transform: scale(1.11); opacity: .55; } to { transform: scale(1.025); opacity: 1; } }
