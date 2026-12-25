@@ -1,312 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#092d3b">
-  <meta name="description" content="Explore as dunas e praias da Taíba em um passeio inesquecível de buggy.">
-  <title>Taiba Buggy Adventure | Viva a aventura</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082b35">
+  <meta name="description" content="Conheça a Taíba em passeios de buggy por dunas, praias e paisagens inesquecíveis no litoral do Ceará.">
+  <title>Taiba Buggy Adventure | O extraordinário está lá fora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
-
-<body>
-  <div class="preloader" id="preloader">
-    <div class="loader-mark">TAÍBA<span>.</span></div>
-    <div class="loader-line"><i></i></div>
-    <p>PREPARANDO SUA EXPERIÊNCIA</p>
+<body class="is-loading">
+  <div class="preloader" id="preloader" aria-label="Carregando">
+    <span class="preloader-word">TAÍBA</span>
+    <span class="preloader-rule"><i></i></span>
+    <span class="preloader-caption">BUGGY ADVENTURE</span>
   </div>
 
-  <div class="page-progress" id="pageProgress"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <header class="site-header" id="header">
-    <a class="brand" href="#inicio" aria-label="Taiba Buggy Adventure">
-      <img class="brand-logo" src="assets/logo-taiba-buggy.webp" alt="Logo Taiba Buggy Adventure">
-      <span>TAIBA <small>BUGGY ADVENTURE</small></span>
+  <header class="header" id="header">
+    <a class="brand" href="#inicio" aria-label="Taiba Buggy Adventure - início">
+      <span class="brand-seal">
+        <span class="brand-fallback" aria-hidden="true">TB</span>
+        <img class="brand-logo" src="./assets/logo-taiba-buggy.webp?v=3" alt="Logo Taiba Buggy Adventure" width="72" height="72">
+      </span>
+      <span class="brand-name"><span>taiba</span><strong>buggy adventure</strong></span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
-      <span></span>
-      <span></span>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
     </button>
 
-    <nav class="main-nav" id="mainNav">
-      <a href="#experiencia">Experiência</a>
-      <a href="#roteiros">Roteiros</a>
-      <a href="#galeria">Galeria</a>
-      <a href="#contato" class="nav-cta">Reservar passeio</a>
+    <nav class="navigation" id="navigation" aria-label="Navegação principal">
+      <a href="#experiencias">Experiências</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#essencia">Nossa essência</a>
+      <a class="nav-reserve" href="#contato">Reservar passeio</a>
     </nav>
   </header>
 
   <main>
-
     <section class="hero" id="inicio">
-      <div class="hero-bg"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-grain"></div>
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-noise" aria-hidden="true"></div>
 
-      <div class="hero-copy">
-        <span class="eyebrow"><i></i> TAÍBA • CEARÁ • BRASIL</span>
-
-        <h1>O caminho é<br><em>a aventura.</em></h1>
-
-        <p>
-          Descubra a liberdade de explorar dunas, praias e paisagens incríveis
-          a bordo de um buggy.
-        </p>
-
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> CEARÁ · BRASIL <b>AVENTURA EM CADA HORIZONTE</b></p>
+        <h1>VIVA O<br><em>INVISÍVEL.</em></h1>
+        <p class="hero-description">O vento no rosto. O mar no horizonte.<br>Histórias que só começam quando a estrada termina.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#contato">
-            Quero viver essa aventura
-          </a>
-
-          <a class="text-link" href="#experiencia">
-            Explore a experiência
-          </a>
+          <a class="button button-sand" href="#destinos">Explore a Taíba</a>
+          <a class="button-text" href="#experiencias">Conheça as experiências</a>
         </div>
       </div>
 
-      <div class="hero-3d-wrap" aria-label="Modelo 3D de buggy">
-        <div class="hero-3d-glow"></div>
+      <div class="hero-vehicle" aria-label="Modelo tridimensional de buggy">
+        <div class="vehicle-light"></div>
         <canvas id="buggyCanvas"></canvas>
-
-        <div class="model-caption">
-          <span>01 / EXPERIÊNCIA</span>
-          <b>FEITO PARA EXPLORAR</b>
-        </div>
+        <div class="vehicle-caption"><span>TAIBA BUGGY ADVENTURE</span><strong>FEITO PARA IR MAIS LONGE</strong></div>
       </div>
 
       <div class="hero-bottom">
-        <span>VENTO NO ROSTO. AREIA PELO CAMINHO.</span>
-        <span>ROLE PARA DESCOBRIR</span>
+        <span>SINTA A LIBERDADE — SIGA O HORIZONTE</span>
+        <span class="hero-index"><b>01</b> / 04</span>
+        <a href="#essencia" class="scroll-cue">ROLE PARA DESCOBRIR <i></i></a>
       </div>
     </section>
 
-    <section class="intro section-pad" id="experiencia">
-      <div class="section-kicker">01 — A EXPERIÊNCIA</div>
-
-      <div class="intro-grid">
-        <h2>
-          Mais do que um passeio.<br>
-          <em>Uma história para contar.</em>
-        </h2>
-
-        <div class="intro-text">
-          <p>
-            Prepare-se para sentir a energia do litoral cearense.
-            Cada trajeto revela novos cenários, de dunas douradas a praias
-            de águas azuis, com a emoção de um passeio feito para sair da rotina.
-          </p>
-
-          <a class="under-link" href="#roteiros">
-            Descubra nossos roteiros
-          </a>
+    <section class="essence section-shell" id="essencia">
+      <div class="section-label"><span>01 — NOSSA ESSÊNCIA</span><i></i></div>
+      <div class="essence-heading">
+        <h2>MAIS QUE UM PASSEIO.<br><em>UMA MEMÓRIA.</em></h2>
+        <div class="essence-copy">
+          <p>Existe um Ceará que se revela em caminhos de areia, lagoas escondidas e pores do sol que parecem não ter fim. A gente te leva até ele — com liberdade, cuidado e aventura.</p>
+          <a class="underlined-link" href="#destinos">Conheça nossos cenários</a>
         </div>
       </div>
-
-      <div class="feature-image">
-        <img
-          src="assets/buggy-com-visitantes.webp"
-          alt="Visitantes aproveitam um passeio de buggy nas dunas da Taíba"
-          loading="lazy"
-        >
-
-        <div class="image-note">
-          <span>TAÍBA, CEARÁ</span>
-          <b>Momentos reais de aventura.</b>
-        </div>
+      <div class="essence-photo photo-reveal">
+        <img src="./assets/buggy-com-visitantes.webp" alt="Visitantes ao lado de um buggy nas dunas da Taíba" loading="lazy">
+        <div class="photo-stamp"><span>TAÍBA</span><b>CEARÁ</b><i>BRASIL</i></div>
+        <div class="photo-caption"><span>CAMINHOS QUE SURPREENDEM</span><strong>Deixe o mapa te surpreender.</strong></div>
       </div>
     </section>
 
-    <section class="routes section-pad" id="roteiros">
-      <div class="section-kicker">02 — ESCOLHA SEU CAMINHO</div>
-
+    <section class="experiences section-shell" id="experiencias">
+      <div class="section-label"><span>02 — ESCOLHA SUA AVENTURA</span><i></i></div>
       <div class="section-heading">
-        <h2>
-          Seu próximo momento<br>
-          <em>inesquecível.</em>
-        </h2>
-
-        <p>
-          Uma aventura no seu ritmo, com paisagens que merecem ser vividas de perto.
-        </p>
+        <h2>Cada caminho<br><em>tem uma história.</em></h2>
+        <p>Experiências para sentir a paisagem, descobrir novos lugares e aproveitar cada segundo.</p>
       </div>
 
-      <div class="route-grid">
-
-        <article class="route-card route-large">
-          <img
-            src="assets/comboio-de-buggies.webp"
-            alt="Buggies durante um passeio nas dunas ao pôr do sol"
-            loading="lazy"
-          >
-
-          <div class="route-overlay"></div>
-
-          <div class="route-info">
-            <span>ROTEIRO 01</span>
-            <h3>Entre dunas<br>e horizontes</h3>
-            <p>Uma jornada por cenários naturais e vistas de tirar o fôlego.</p>
-
-            <a class="route-link"
-              href="https://wa.me/558597204227?text=Ol%C3%A1%21%20Quero%20consultar%20o%20roteiro%20Entre%20dunas%20e%20horizontes."
-              target="_blank" rel="noopener">
-              Consultar este passeio
-            </a>
+      <div class="experience-grid" id="destinos">
+        <article class="experience-card experience-card-tall">
+          <img src="./assets/grupo-no-mirante.webp" alt="Grupo contemplando a paisagem da Taíba" loading="lazy">
+          <div class="card-shade"></div>
+          <div class="card-content">
+            <span class="card-kicker">01 / MAR & AREIA</span>
+            <h3>Rota das<br>praias</h3>
+            <p>Descubra trechos de litoral, cenários incríveis e a energia única do mar cearense.</p>
+            <a class="card-action" data-tour="Rota das praias" href="https://wa.me/558597204227" target="_blank" rel="noopener">Consultar passeio</a>
           </div>
         </article>
 
-        <article class="route-card">
-          <img
-            src="assets/grupo-no-mirante.webp"
-            alt="Grupo de visitantes em um mirante nas dunas"
-            loading="lazy"
-          >
-
-          <div class="route-overlay"></div>
-
-          <div class="route-info">
-            <span>ROTEIRO 02</span>
-            <h3>Encontro com o mar</h3>
-            <p>Sinta a brisa e contemple o litoral.</p>
-
-            <a class="route-link"
-              href="https://wa.me/558597204227?text=Ol%C3%A1%21%20Quero%20consultar%20o%20roteiro%20Encontro%20com%20o%20mar."
-              target="_blank" rel="noopener">
-              Consultar este passeio
-            </a>
+        <article class="experience-card">
+          <img src="./assets/comboio-de-buggies.webp" alt="Buggies atravessando as dunas no fim de tarde" loading="lazy">
+          <div class="card-shade"></div>
+          <div class="card-content">
+            <span class="card-kicker">02 / AVENTURA</span>
+            <h3>Travessia<br>das dunas</h3>
+            <p>Uma jornada por paisagens esculpidas pelo vento, com emoção do começo ao fim.</p>
+            <a class="card-action" data-tour="Travessia das dunas" href="https://wa.me/558597204227" target="_blank" rel="noopener">Consultar passeio</a>
           </div>
         </article>
 
-        <article class="route-card">
-          <img
-            src="assets/familia-nas-dunas.webp"
-            alt="Família reunida nas dunas durante o pôr do sol"
-            loading="lazy"
-          >
-
-          <div class="route-overlay"></div>
-
-          <div class="route-info">
-            <span>ROTEIRO 03</span>
-            <h3>O dourado do fim de tarde</h3>
-            <p>Uma experiência para guardar na memória.</p>
-
-            <a class="route-link"
-              href="https://wa.me/558597204227?text=Ol%C3%A1%21%20Quero%20consultar%20o%20roteiro%20O%20dourado%20do%20fim%20de%20tarde."
-              target="_blank" rel="noopener">
-              Consultar este passeio
-            </a>
+        <article class="experience-card">
+          <img src="./assets/grupo-nas-dunas-por-do-sol.webp" alt="Visitantes aproveitando o pôr do sol nas dunas" loading="lazy">
+          <div class="card-shade"></div>
+          <div class="card-content">
+            <span class="card-kicker">03 / FIM DE TARDE</span>
+            <h3>Rota do<br>pôr do sol</h3>
+            <p>Encontre o lugar perfeito para desacelerar e assistir ao espetáculo do céu.</p>
+            <a class="card-action" data-tour="Rota do pôr do sol" href="https://wa.me/558597204227" target="_blank" rel="noopener">Consultar passeio</a>
           </div>
         </article>
-
       </div>
-
-      <p class="route-disclaimer">
-        Os trajetos, duração e disponibilidade devem ser confirmados no momento da reserva.
-      </p>
+      <p class="availability-note">Consulte pelo WhatsApp os horários, valores e a disponibilidade dos passeios.</p>
     </section>
 
-    <section class="manifesto">
-      <div class="manifesto-bg"></div>
-
-      <div class="manifesto-content">
-        <span class="eyebrow">SINTA A LIBERDADE</span>
-
-        <h2>
-          Deixe a estrada.<br>
-          <em>Siga a emoção.</em>
-        </h2>
-
-        <p>
-          O melhor da viagem não é apenas o destino.
-          É tudo o que acontece pelo caminho.
-        </p>
-
-        <a class="button button-light" href="#contato">
-          Vamos nessa?
-        </a>
+    <section class="quote-section">
+      <div class="quote-background"></div>
+      <div class="quote-overlay"></div>
+      <div class="quote-content">
+        <span class="quote-mark">“</span>
+        <h2>Não é sobre chegar.<br><em>É sobre sentir o caminho.</em></h2>
+        <p>TAIBA BUGGY ADVENTURE · CEARÁ, BRASIL</p>
       </div>
     </section>
 
-    <section class="gallery section-pad" id="galeria">
-      <div class="section-kicker">03 — INSPIRAÇÃO</div>
-
+    <section class="landscapes section-shell">
+      <div class="section-label"><span>03 — PAISAGENS PARA LEMBRAR</span><i></i></div>
       <div class="section-heading">
-        <h2>
-          O cenário está<br>
-          <em>à sua espera.</em>
-        </h2>
-
-        <p>
-          Imagine o vento, o horizonte aberto e a sensação de liberdade.
-        </p>
+        <h2>O Ceará em<br><em>outro ritmo.</em></h2>
+        <p>Entre o azul do oceano e o dourado das dunas, cada parada revela um novo motivo para se apaixonar por essa terra.</p>
       </div>
-
-      <div class="gallery-grid">
-        <img src="assets/buggy-com-visitantes.webp" alt="Passeio de buggy na Taíba" loading="lazy">
-        <img src="assets/grupo-nas-dunas-por-do-sol.webp" alt="Grupo nas dunas ao pôr do sol" loading="lazy">
-        <img src="assets/comboio-de-buggies.webp" alt="Comboio de buggies nas dunas" loading="lazy">
-        <img src="assets/familia-nas-dunas.webp" alt="Família reunida nas dunas" loading="lazy">
-        <img src="assets/grupo-no-mirante.webp" alt="Visitantes no mirante" loading="lazy">
-      </div>
-
-      <p class="gallery-note">
-        Fotografias reais fornecidas para apresentar experiências e momentos na Taíba.
-      </p>
-    </section>
-
-    <section class="contact section-pad" id="contato">
-      <div class="contact-panel">
-        <div>
-          <div class="section-kicker">04 — SUA AVENTURA COMEÇA AQUI</div>
-
-          <h2>
-            Vamos transformar<br>
-            um dia comum em<br>
-            <em>uma grande história?</em>
-          </h2>
-
-          <p>
-            Entre em contato para consultar horários, roteiros e disponibilidade.
-          </p>
-        </div>
-
-        <div class="contact-action">
-          <span>TAÍBA • CEARÁ</span>
-
-          <a class="button button-dark" id="whatsappButton"
-             href="https://wa.me/558597204227"
-             target="_blank" rel="noopener">
-            Reservar pelo WhatsApp
-          </a>
-
-          <small>Atendimento e reservas pelo WhatsApp.</small>
-        </div>
+      <div class="landscape-grid">
+        <button class="landscape-photo landscape-large" type="button" data-lightbox="./assets/familia-nas-dunas.webp" data-caption="01 — O dourado do fim de tarde">
+          <img src="./assets/familia-nas-dunas.webp" alt="Família reunida nas dunas ao pôr do sol" loading="lazy">
+          <span>01 — O DOURADO QUE ACOLHE</span>
+        </button>
+        <button class="landscape-photo" type="button" data-lightbox="./assets/buggy-com-visitantes.webp" data-caption="02 — A aventura de perto">
+          <img src="./assets/buggy-com-visitantes.webp" alt="Buggy real nas dunas da Taíba" loading="lazy">
+          <span>02 — A AVENTURA DE PERTO</span>
+        </button>
+        <button class="landscape-photo" type="button" data-lightbox="./assets/grupo-no-mirante.webp" data-caption="03 — Natureza sem pressa">
+          <img src="./assets/grupo-no-mirante.webp" alt="Visitantes em um mirante com vista para o litoral" loading="lazy">
+          <span>03 — NATUREZA SEM PRESSA</span>
+        </button>
       </div>
     </section>
 
+    <section class="final-cta" id="contato">
+      <div class="final-image"></div>
+      <div class="final-overlay"></div>
+      <div class="final-content">
+        <span class="eyebrow">SUA PRÓXIMA HISTÓRIA COMEÇA AQUI</span>
+        <h2>O MUNDO<br><em>TE ESPERA.</em></h2>
+        <p>Prepare a câmera. Respire fundo.<br>O melhor do caminho é viver.</p>
+        <a class="button button-sand" data-whatsapp="geral" href="https://wa.me/558597204227" target="_blank" rel="noopener">Vamos viver essa aventura</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <a class="brand footer-brand" href="#inicio">
-      <img class="brand-logo" src="assets/logo-taiba-buggy.webp" alt="Logo Taiba Buggy Adventure">
-      <span>TAIBA <small>BUGGY ADVENTURE</small></span>
+    <a class="brand footer-brand" href="#inicio" aria-label="Voltar ao início">
+      <span class="brand-seal"><span class="brand-fallback" aria-hidden="true">TB</span><img class="brand-logo" src="./assets/logo-taiba-buggy.webp?v=3" alt="Logo Taiba Buggy Adventure" width="60" height="60"></span>
+      <span class="brand-name"><span>taiba</span><strong>buggy adventure</strong></span>
     </a>
-
-    <span>VIVA A TAÍBA. VIVA A AVENTURA.</span>
-
-    <span>© <b id="year"></b> TAIBA BUGGY ADVENTURE</span>
+    <span class="footer-location">TAÍBA · CEARÁ · BRASIL</span>
+    <a class="footer-contact" data-whatsapp="geral" href="https://wa.me/558597204227" target="_blank" rel="noopener">Fale com a gente</a>
+    <span class="copyright">© <b id="year"></b> Taiba Buggy Adventure. Todos os direitos reservados.</span>
   </footer>
+
+  <a class="whatsapp-float" data-whatsapp="geral" href="https://wa.me/558597204227" target="_blank" rel="noopener" aria-label="Falar com a Taiba Buggy Adventure pelo WhatsApp">WhatsApp</a>
+
+  <dialog class="lightbox" id="photoDialog">
+    <button class="lightbox-close" id="closeLightbox" type="button" aria-label="Fechar imagem">Fechar</button>
+    <img id="lightboxImage" src="" alt="Fotografia ampliada">
+    <p id="lightboxCaption"></p>
+  </dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="script.js"></script>
-
+  <script src="./script.js"></script>
 </body>
 </html>
